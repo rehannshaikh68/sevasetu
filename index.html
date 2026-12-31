@@ -16,7 +16,10 @@
     var bin = Uint8Array.from(atob(raw), function (c) { return c.charCodeAt(0); });
     var stream = new Blob([bin]).stream().pipeThrough(new DecompressionStream('gzip'));
     var html = await new Response(stream).text();
-    document.open(); document.write(html); document.close();
+    document.open();
+    var CH = 8000;
+    for (var i = 0; i < html.length; i += CH) { document.write(html.slice(i, i + CH)); }
+    document.close();
   } catch (e) {
     document.body.innerHTML = '<p style="font-family:system-ui;padding:24px">This browser could not open the app bundle.</p>';
   }
